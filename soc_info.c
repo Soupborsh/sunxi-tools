@@ -317,6 +317,13 @@ static const sid_section t7_sid_maps[] = {
 	SID_SECTION(NULL,	0,      0)
 };
 
+static const sid_section b288_sid_maps[] = {
+	SID_SECTION("chipid",		 0x00, 128),
+	SID_SECTION("thermal",		 0x10, 32),
+	SID_SECTION("reserved",		 0x14, 96),
+	SID_SECTION(NULL,	0,      0)
+};
+
 /* Placeholder for SoCs without a known SID map */
 static const sid_section generic_2k_sid_maps[] = {
 	SID_SECTION("chipid",		0x00,  128),
@@ -642,6 +649,17 @@ soc_info_t soc_info_table[] = {
 		.rvbar_reg    = 0x08100040,
 		.needs_smc_workaround_if_zero_word_at_addr = 0x100004,
 		.watchdog     = &wd_h6_compat,
+	},{
+		.soc_id       = 0x1699, /* Allwinner B288 */
+		.name         = "B288",
+		.scratch_addr = 0x1000,
+		.mmu_tt_addr  = 0x8000,
+		.thunk_addr   = 0xA200, .thunk_size = 0x200,
+		.swap_buffers = a10_a13_a20_sram_swap_buffers,
+		.sram_size    = 52 * 1024,
+		.sid_base     = 0x01c14000,
+		.sid_sections = b288_sid_maps,
+		.watchdog     = &wd_h3_compat,
 	},{
 		.swap_buffers = NULL /* End of the table */
 	}
